@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thư Bí Mật</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #fef6e4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-content {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .student, .letter {
+            transition: transform 0.3s ease;
+        }
+
+        .student:hover, .letter:hover {
+            transform: scale(1.1);
+        }
+
+        .student {
+            width: 180px;
+            margin-right: 20px;
+        }
+
+        .letter {
+            width: 250px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .open-btn, .surprise-btn {
+            margin-top: 10px;
+            padding: 12px 25px;
+            font-size: 18px;
+            background-color: #ff6f61;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .open-btn:hover, .surprise-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .open-btn:active, .surprise-btn:active {
+            transform: scale(0.95);
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fef6e4;
+            z-index: 1000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .paper-container {
+            position: relative;
+            max-width: 60%;
+            max-height: 60%;
+        }
+
+        .click-guide {
+            font-size: 18px;
+            color: #444;
+            margin-bottom: 10px;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .paper {
+            width: 100%;
+            display: block;
+            border: 2px solid #ccc;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: scale(0.5);
+            animation: openPaper 1s ease forwards;
+            cursor: pointer;
+        }
+
+        @keyframes openPaper {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .letter-text {
+            position: absolute;
+            top: 12%;
+            left: 10%;
+            right: 10%;
+            bottom: 15%;
+            padding: 20px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            text-align: left;
+            white-space: pre-wrap;
+            background-color: rgba(255, 255, 255, 0);
+            pointer-events: none;
+            display: none;
+        }
+
+        .surprise-text {
+            margin-top: 80px;
+            font-size: 22px;
+            color: #333;
+            opacity: 0;
+            animation: fadeIn 1s ease 1s forwards;
+        }
+
+        .surprise-btn {
+            background-color: #4CAF50;
+            opacity: 0;
+            animation: fadeIn 1s ease 1.5s forwards;
+            margin-top: 15px;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <div class="top-section">
+            <img src="bacsichibi.webp" alt="Học sinh" class="student">
+            <img src="lathu.png" alt="Lá thư" class="letter">
+        </div>
+
+        <div class="message">Hãy bấm mở để xem nội dung</div>
+        <button class="open-btn" onclick="openLetter()">Mở thư</button>
+    </div>
+
+    <!-- Overlay mở thư -->
+    <div class="overlay" id="overlay">
+        <div class="paper-container">
+            <div class="click-guide">📜 Click vào trang giấy để hiển thị nội dung</div>
+            <img id="paper" class="paper" src="giayvietthu.jpg" alt="Trang giấy" onclick="showLetterText()">
+            <div id="letterText" class="letter-text"></div>
+        </div>
+        <div class="surprise-text">Đừng bấm mở nha mê đó</div>
+        <button class="surprise-btn" onclick="window.location.href='vutru.html'">Mở</button>
+    </div>
+
+    <script>
+        function openLetter() {
+            const overlay = document.getElementById('overlay');
+            overlay.style.display = 'flex';
+
+            const paper = document.getElementById('paper');
+            paper.style.animation = 'none';
+            void paper.offsetWidth;
+            paper.style.animation = 'openPaper 1s ease forwards';
+        }
+
+        let typingInterval;
+        function showLetterText() {
+            const textElement = document.getElementById('letterText');
+            const fullText = `
+ Chúc mừng em gái đã tốt nghiệp! 
+
+ Sau một chặng đường học tập dài, giờ là lúc em bắt đầu bước sang một hành trình mới với nhiều cơ hội và thử thách đang chờ phía trước. Anh chúc em luôn giữ vững tinh thần lạc quan, tự tin để nắm bắt những cơ hội tốt trong công việc. Chúc em có được một công việc phù hợp, đồng nghiệp thân thiện, môi trường làm việc tích cực để em thoải mái phát huy khả năng của mình. 
+ 
+ Bên cạnh đó, anh cũng mong em luôn giữ gìn sức khỏe, cân bằng giữa công việc và cuộc sống, có thêm nhiều niềm vui, những người bạn tốt và những trải nghiệm đáng nhớ. 
+
+ Tốt nghiệp chỉ là cột mốc khởi đầu, chặng đường phía trước của em còn rất dài, hãy bước đi thật vững vàng và luôn tin vào bản thân nhé.`;
+
+            textElement.style.display = 'block';
+            textElement.innerHTML = '';
+            let index = 0;
+
+            clearInterval(typingInterval);
+
+            typingInterval = setInterval(() => {
+                if (index < fullText.length) {
+                    textElement.innerHTML += fullText[index] === '\n' ? '<br>' : fullText[index];
+                    index++;
+                } else {
+                    clearInterval(typingInterval);
+                }
+            }, 40);
+        }
+    </script>
+</body>
+</html>
